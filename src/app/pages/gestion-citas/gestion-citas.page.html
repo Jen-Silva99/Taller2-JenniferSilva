@@ -1,0 +1,71 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/inicio"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Gestión de Citas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Nueva Cita</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      
+      <form [formGroup]="formularioCita" (ngSubmit)="agregarCita()">
+        
+        <ion-item fill="outline" class="ion-margin-bottom">
+          <ion-label position="floating">Frase <ion-text color="danger">*</ion-text></ion-label>
+          <ion-textarea formControlName="frase" rows="3"></ion-textarea>
+        </ion-item>
+        
+        <div *ngIf="formularioCita.get('frase')?.touched && formularioCita.get('frase')?.invalid" class="ion-margin-bottom">
+            <ion-text color="danger" *ngIf="formularioCita.get('frase')?.errors?.['required']">
+                <p style="font-size: small; margin-left: 15px; margin-top: 0;">Este campo es obligatorio.</p>
+            </ion-text>
+            <ion-text color="danger" *ngIf="formularioCita.get('frase')?.errors?.['minlength']">
+                <p style="font-size: small; margin-left: 15px; margin-top: 0;">Mínimo 5 caracteres.</p>
+            </ion-text>
+        </div>
+
+        <ion-item fill="outline" class="ion-margin-bottom">
+          <ion-label position="floating">Autor <ion-text color="danger">*</ion-text></ion-label>
+          <ion-input formControlName="autor"></ion-input>
+        </ion-item>
+
+        <div *ngIf="formularioCita.get('autor')?.touched && formularioCita.get('autor')?.invalid" class="ion-margin-bottom">
+            <ion-text color="danger" *ngIf="formularioCita.get('autor')?.errors?.['required']">
+                <p style="font-size: small; margin-left: 15px; margin-top: 0;">Este campo es obligatorio.</p>
+            </ion-text>
+            <ion-text color="danger" *ngIf="formularioCita.get('autor')?.errors?.['minlength']">
+                <p style="font-size: small; margin-left: 15px; margin-top: 0;">Mínimo 2 caracteres.</p>
+            </ion-text>
+        </div>
+
+        <ion-button expand="block" type="submit" [disabled]="!formularioCita.valid" class="ion-margin-top">
+          <ion-icon name="add-circle-outline" slot="start"></ion-icon>
+          AGREGAR CITA
+        </ion-button>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <h3 class="ion-margin-top ion-margin-start">Citas Guardadas</h3>
+  
+  <ion-list>
+    <ion-text color="medium" *ngIf="citas.length === 0">
+      <p class="ion-text-center ion-padding">No hay citas guardadas aún.</p>
+    </ion-text>
+
+    <app-cita-card 
+      *ngFor="let c of citas" 
+      [cita]="c" 
+      (borrarEvento)="borrarCita($event)">
+    </app-cita-card>
+
+  </ion-list>
+
+</ion-content>
